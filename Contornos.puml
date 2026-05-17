@@ -1,0 +1,16 @@
+@startuml
+[*] --> LimiteInferior
+LimiteInferior : Valor = 0
+Contando : Valor = 1 al 9
+LimiteSuperior : Valor = 10
+
+LimiteInferior --> Contando : incrementar
+LimiteInferior --> LimiteInferior : decrementar
+
+Contando --> Contando : incrementar / decrementar
+Contando --> LimiteSuperior : incrementar (alcanza 10)
+Contando --> LimiteInferior : decrementar (alcanza 0)
+
+LimiteSuperior --> Contando : decrementar
+LimiteSuperior --> LimiteSuperior : incrementar
+@enduml
